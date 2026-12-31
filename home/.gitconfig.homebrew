@@ -1,0 +1,7 @@
+## GitHub logins on macOS (Homebrew, `gh` through 1Password); include from the local `~/.gitcredentials`
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/op plugin run -- gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/op plugin run -- gh auth git-credential
