@@ -15,9 +15,6 @@
   ## Defaults to `user`; override locally while pairing!
   # name = David Rogers
   # email = hello@al-the-x.me
-[include]
-  ## Identity overrides for work
-	path = ~/.gitcredentials
 [core]
 	## Use a global excludesfile for ignore patterns across repos...
 	excludesfile = ~/.gitexcludes
@@ -99,7 +96,9 @@
 [pull]
   rebase = true
   ff = only
-[credential "https://github.com"]
-	helper = !/$(brew --prefix gh)/gh auth git-credential
-[credential "https://gist.github.com"]
-	helper = !$(brew --prefix gh)/gh auth git-credential
+[init]
+	defaultBranch = master
+[include]
+  ## Workstation overrides (identity, logins); keep last so they win
+  ## Not in this repo: should include `~/.gitconfig.homebrew` or `.linuxbrew`
+	path = ~/.gitcredentials
