@@ -51,7 +51,7 @@ call vundle#end()
 filetype plugin indent on
 
 "" Configure `statusline` with help from `tpope/fugitive`
-set statusline=%<%f\ %{ObsessionStatus('►','✖︎')}\ %h%m%r[%{fugitive#head()}]%=%-14.(%l,%c%V%)\ %P
+set statusline=%<%f\ %{ObsessionStatus('►','✖︎')}\ %h%m%r%{FugitiveStatusline()}%=%-14.(%l,%c%V%)\ %P
 
 "" Configure `ctrlpvim/ctrlp.vim`
 let g:ctrlp_switch_buffer="ETVH"
