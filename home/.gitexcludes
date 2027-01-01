@@ -33,3 +33,11 @@ tags
 
 ## Project-local NeoVim settings
 /.nvimrc
+
+## Worktrees created by `git worktree` command
+.worktrees/
+
+## Cursor meta config files
+.cursor/
+
+**/.claude/.cc-writes/
