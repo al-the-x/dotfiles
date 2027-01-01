@@ -7,24 +7,45 @@ stty -ixon
 export EDITOR="$(which nvim || which vim 2>/dev/null)"
 export VISUAL="$EDITOR"
 
+alias zshalias="vim ~/.zshalias && source ~/.zshalias"
+
 export _git_log_oneline_format='%C(green)%h %C(blue)(%an) %C(reset)%s%C(red)%d%C(reset)'
 export _git_log_medium_format='%C(bold)Commit:%C(reset) %C(green)%H%C(red)%d%n%C(bold)Author:%C(reset) %C(cyan)%an <%ae>%n%C(bold)Date:%C(reset)   %C(blue)%ai (%ar)%C(reset)%n%C(bold)Committer:%C(reset) %C(cyan)%cn <%ae>%n%C(bold)Date:%C(reset)   %C(blue)%ci (%cr)%C(reset)%n%+B'
 
 alias j='jobs'
 alias .f='dotfiles'
 
+# Edit `.vimrc` with `vim`
 alias vimrc='vim -c "edit \$MYVIMRC"'
+
+# Start / open `vim` session for current branch
 alias vims="vim-session-current"
-alias vimc="pbp | vipe | pbc"
-alias zshalias="vim ~/.zshalias && source ~/.zshalias"
+
+# Transform pasteboard contents with `vim`
+alias vimc="pbpaste | vipe | pbcopy"
+
+# Convert ugly JSON to pretty JSON
+alias jqc="pbpaste | jq '.' | pbcopy"
+
+# Convert JSON ([ { "key": "value", ... } ]) to CSV ("key", ... \n "value", ...)
+alias jqcsv="jq -r '(map(keys) | add | unique) as \$cols | map(. as \$row | \$cols | map(\$row[.])) as \$rows | \$cols, \$rows[] | @csv'"
+
+# Convert JSON Web Token (JWT) to JSON
+alias jqjwt="jq -R 'split(\".\") | .[1] | @base64d | fromjson'"
+
+# Use colorized grep inside a pipeline
 alias grepc="grep --color=always"
 
+# Print common dates in ISO 8601 format
 alias today='gdate -d today -I'
 alias yesterday='gdate -d yesterday -I'
 alias tomorrow='gdate -d tomorrow -I'
 
+# Translate casing
 alias downcase='tr \[:upper:\] \[:lower:\]'
 alias kebab-case='tr \[:blank:\] -'
+
+alias latest-version="ack '^\s+\d' | sort -Vr | head"
 
 ## From `brew install hub`
 alias gpr='git pull-request -o'
