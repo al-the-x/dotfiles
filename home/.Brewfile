@@ -9,6 +9,8 @@ tap "homebrew/core"
 tap "homebrew/services"
 tap "neovim/neovim"
 tap "nodenv/nodenv"
+tap "superatomic/homebrew-bundle-extensions"
+
 # Search tool like grep, but optimized for programmers
 brew "ack"
 # Record and share terminal sessions
